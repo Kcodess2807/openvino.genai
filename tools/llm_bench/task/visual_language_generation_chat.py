@@ -310,7 +310,7 @@ class GenAIVLMGenerationChatAdapter(GenAITextGenerationChatAdapter):
         gen_config.max_new_tokens = self.max_gen_tokens
         gen_config.num_beams = self.args["num_beams"]
         gen_config.do_sample = False
-        gen_config.ignore_eos = True
+        gen_config.ignore_eos = not self.args.get("end_token_stopping", False)
         if self.args["pruning_ratio"] is not None:
             gen_config.pruning_ratio = self.args["pruning_ratio"]
         if self.args["relevance_weight"] is not None:
